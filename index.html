@@ -253,23 +253,24 @@ nav{gap:.35rem}
 .cdc{text-align:center;padding:2.2rem 1.5rem 1.8rem}
 .cdt{margin:0;font-size:clamp(1.5rem,3.6vw,2.3rem);letter-spacing:.12em;text-transform:uppercase;color:var(--brass);text-shadow:0 0 22px rgba(200,164,85,.35)}
 .cds{margin:.7rem 0 0;font-style:italic;color:var(--fog);font-size:1.1rem}.cds b{color:var(--paper);font-weight:600;font-style:normal}
-.clk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;max-width:31rem;margin:1.6rem auto 1.3rem}
-.clk .u{padding:.7rem .4rem .6rem;border:1px solid var(--line);border-radius:3px;background:linear-gradient(#1f0d0b,#140706);box-shadow:inset 0 0 18px rgba(0,0,0,.6)}
-.clk .n{position:relative;font:600 clamp(2rem,6vw,3rem)/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--brass);text-shadow:0 0 14px rgba(200,164,85,.45)}
-.clk .n::after{content:"";position:absolute;left:-.4rem;right:-.4rem;top:50%;height:1px;background:rgba(0,0,0,.75);box-shadow:0 1px 0 rgba(200,164,85,.12)}
-/* Flip clock : chaque chiffre tourne comme une feuille de carnet */
-.clk .n{height:1.2em;perspective:700px;isolation:isolate;overflow:visible}
-.clk .n::after{z-index:5;pointer-events:none}
-.clk .digit-static{position:relative;z-index:1;display:block}
-.clk .flip-leaf{position:absolute;inset:0;z-index:3;transform-origin:50% 50%;transform-style:preserve-3d;pointer-events:none;animation:leafFlip .58s cubic-bezier(.36,.07,.18,.99) both}
-.clk .flip-leaf::before,.clk .flip-leaf::after{content:attr(data-digit);position:absolute;left:0;right:0;height:50%;overflow:hidden;display:flex;justify-content:center;background:linear-gradient(180deg,#29110e,#180907);backface-visibility:hidden;color:var(--brass);text-shadow:0 0 14px rgba(200,164,85,.35)}
-.clk .flip-leaf::before{top:0;align-items:flex-start;padding-top:0;clip-path:inset(0 0 0 0);border-radius:3px 3px 0 0}
-.clk .flip-leaf::after{bottom:0;align-items:flex-end;padding-bottom:0;transform:rotateX(180deg);transform-origin:50% 0;border-radius:0 0 3px 3px}
+.clk{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.9rem;max-width:33rem;margin:1.6rem auto 1.3rem}
+.clk .u{padding:.7rem .4rem .6rem;border:1px solid var(--line);border-radius:4px;background:linear-gradient(#1f0d0b,#140706);box-shadow:inset 0 0 18px rgba(0,0,0,.6),0 8px 16px rgba(0,0,0,.35);transition:box-shadow .3s}
+/* Flip clock : chaque chiffre est une carte indépendante, comme un volet de gare qui bascule */
+.clk .n{position:relative;display:flex;justify-content:center;gap:.2em;font:600 clamp(1.85rem,5.6vw,2.9rem)/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--brass)}
+.clk .dg{position:relative;width:.92em;height:1.22em;perspective:10em;isolation:isolate;border-radius:.16em;background:linear-gradient(180deg,#2b1210,#170a08);box-shadow:0 0 0 1px rgba(200,164,85,.1),0 1px 0 rgba(255,255,255,.04) inset}
+.clk .dg::after{content:"";position:absolute;left:-.06em;right:-.06em;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.85);box-shadow:0 1px 0 rgba(200,164,85,.1);z-index:5;pointer-events:none}
+.clk .dg::before{content:"";position:absolute;left:50%;top:50%;width:.1em;height:.1em;margin:-.05em 0 0 -.05em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e7c98a,#5c4420 70%);box-shadow:0 0 0 1px rgba(0,0,0,.6);z-index:6;pointer-events:none}
+.clk .digit-static{position:relative;z-index:1;display:block;width:100%;text-align:center;text-shadow:0 0 14px rgba(200,164,85,.45)}
+.clk .flip-leaf{position:absolute;inset:0;z-index:3;transform-origin:50% 50%;transform-style:preserve-3d;pointer-events:none;animation:leafFlip .5s cubic-bezier(.36,.07,.18,.99) both;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
+.clk .flip-leaf::before,.clk .flip-leaf::after{content:attr(data-digit);position:absolute;left:0;right:0;height:50%;overflow:hidden;display:flex;justify-content:center;background:linear-gradient(180deg,#311713,#190a08);backface-visibility:hidden;color:var(--brass);text-shadow:0 0 14px rgba(200,164,85,.35)}
+.clk .flip-leaf::before{top:0;align-items:flex-start;padding-top:0;clip-path:inset(0 0 0 0);border-radius:.16em .16em 0 0;box-shadow:inset 0 .4em .5em -.35em rgba(255,255,255,.07)}
+.clk .flip-leaf::after{bottom:0;align-items:flex-end;padding-bottom:0;transform:rotateX(180deg);transform-origin:50% 0;border-radius:0 0 .16em .16em;filter:brightness(.78)}
 @keyframes leafFlip{0%{transform:rotateX(0deg)}100%{transform:rotateX(-180deg)}}
 @media(prefers-reduced-motion:reduce){.clk .flip-leaf{animation:none;display:none}}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
 
 .clk .l{display:block;font:.8rem "IM Fell English SC",serif;letter-spacing:.14em;text-transform:uppercase;color:var(--fog);margin-top:.2rem}
-.cdc.tba .n{opacity:.45;text-shadow:none}
+.cdc.tba .n{opacity:.45}.cdc.tba .digit-static{text-shadow:none}
 .cdf{margin:0;color:var(--fog);font-style:italic;font-size:1.05rem}
 @media(max-width:860px){.kcs{grid-template-columns:1fr}}
 .isec{font:1.4rem "IM Fell English SC",serif;color:var(--brass);margin:1.8rem 0 .8rem}
@@ -622,7 +623,7 @@ body.edit-mode .edbar.ed{display:flex!important}
     <div class="cdc tba" id="cdc">
       <h2 class="cdt">Départ de l'Emeraldian Express</h2>
       <p class="cds" id="cdSub">Départ prévu : <b id="cdWhen">date à annoncer</b></p>
-      <div class="clk" role="timer"><div class="u"><div class="n" id="cdD"><span class="digit-static">--</span></div><span class="l">Jours</span></div><div class="u"><div class="n" id="cdH"><span class="digit-static">--</span></div><span class="l">Heures</span></div><div class="u"><div class="n" id="cdM"><span class="digit-static">--</span></div><span class="l">Minutes</span></div><div class="u"><div class="n" id="cdS"><span class="digit-static">--</span></div><span class="l">Secondes</span></div></div>
+      <div class="clk" role="timer" aria-label="Compte à rebours avant le départ"><div class="u"><div class="n" id="cdD"><span class="dg"><span class="digit-static">-</span></span><span class="dg"><span class="digit-static">-</span></span></div><span class="l">Jours</span></div><div class="u"><div class="n" id="cdH"><span class="dg"><span class="digit-static">-</span></span><span class="dg"><span class="digit-static">-</span></span></div><span class="l">Heures</span></div><div class="u"><div class="n" id="cdM"><span class="dg"><span class="digit-static">-</span></span><span class="dg"><span class="digit-static">-</span></span></div><span class="l">Minutes</span></div><div class="u"><div class="n" id="cdS"><span class="dg"><span class="digit-static">-</span></span><span class="dg"><span class="digit-static">-</span></span></div><span class="l">Secondes</span></div></div><p class="sr-only" id="cdAnnounce" aria-live="polite"></p>
       <p class="cdf">Inscriptions dans <button class="lk" data-go="apply">Candidater</button> &middot; <button class="lk" data-go="trailer">&#9654; Trailer</button></p>
     </div>
   </div>
@@ -1123,19 +1124,23 @@ let cdIv;function cdSetup(){clearInterval(cdIv);const c=$('#cdc'),mn=$('#mnT'),m
  c.classList.toggle('tba',!DEP.ok);if(DEP.ok){$('#cdWhen').textContent=DEP.date+(DEP.time?' à '+DEP.time:'')+', heure de Paris';ml.textContent='Départ :'}
  else{ml.textContent='Départ :';mn.textContent='-- j -- h -- min -- s'}
  function flipDigit(el,value){
-  value=String(value);const face=el.querySelector('.digit-static');
-  const previous=face.textContent;
-  if(previous===value)return;
-  face.textContent=value;
-  if(previous!=='--'){
-   const leaf=document.createElement('span');leaf.className='flip-leaf';leaf.dataset.digit=previous;
-   el.appendChild(leaf);leaf.addEventListener('animationend',()=>leaf.remove(),{once:true});
-  }
+  value=String(value);const cells=el.querySelectorAll('.dg');
+  cells.forEach((cell,i)=>{
+   const face=cell.querySelector('.digit-static'),ch=value[i]??'-';
+   const previous=face.textContent;
+   if(previous===ch)return;
+   face.textContent=ch;
+   if(previous!=='-'){
+    const leaf=document.createElement('span');leaf.className='flip-leaf';leaf.dataset.digit=previous;
+    cell.appendChild(leaf);leaf.addEventListener('animationend',()=>leaf.remove(),{once:true});
+   }
+  });
  }
- function tick(){if(!DEP.ok)return;const r=Math.max(0,Math.floor((DEP.t-Date.now())/1e3)),d=Math.floor(r/86400),h=Math.floor(r%86400/3600),m=Math.floor(r%3600/60),s=r%60;
+ function tick(){if(!DEP.ok)return;const r=Math.max(0,Math.floor((DEP.t-Date.now())/1e3)),d=Math.floor(r/86400),h=Math.floor(r%86400/3600),m=Math.floor(r%3600/60),s=r%60,an=$('#cdAnnounce');
   flipDigit($('#cdD'),p(d));flipDigit($('#cdH'),p(h));flipDigit($('#cdM'),p(m));flipDigit($('#cdS'),p(s));
-  if(!r){$('#cdSub').textContent='Le train est parti. Bon voyage !';ml.textContent='';mn.textContent='Le voyage a commencé';clearInterval(cdIv);return}
-  mn.textContent=p(d)+' j '+p(h)+' h '+p(m)+' min '+p(s)+' s'}
+  if(!r){$('#cdSub').textContent='Le train est parti. Bon voyage !';ml.textContent='';mn.textContent='Le voyage a commencé';if(an)an.textContent='Le voyage a commencé.';clearInterval(cdIv);return}
+  mn.textContent=p(d)+' j '+p(h)+' h '+p(m)+' min '+p(s)+' s';
+  if(an&&s===0)an.textContent=p(d)+' jours, '+p(h)+' heures, '+p(m)+' minutes avant le départ.'}
  tick();if(DEP.ok)cdIv=setInterval(tick,1000)}cdSetup();
 const FAQ=[
 ["Puis-je jouer avec des amis ?","Oui, dans la limite de 3 voyageurs par groupe. Tu peux indiquer un allié souhaité dans ta candidature ; le reste des alliances se construira directement à bord.","apply","Candidater"],
