@@ -258,11 +258,13 @@ nav{gap:.35rem}
 /* Flip clock : chaque chiffre est une carte indépendante, comme un volet de gare qui bascule */
 .clk .n{position:relative;display:flex;justify-content:center;gap:.2em;font:600 clamp(1.85rem,5.6vw,2.9rem)/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--brass)}
 .clk .dg{position:relative;width:.92em;height:1.22em;perspective:10em;isolation:isolate;border-radius:.16em;background:linear-gradient(180deg,#2b1210,#170a08);box-shadow:0 0 0 1px rgba(200,164,85,.1),0 1px 0 rgba(255,255,255,.04) inset}
-.clk .dg::after{content:"";position:absolute;left:-.06em;right:-.06em;top:50%;height:2px;margin-top:-1px;background:rgba(0,0,0,.85);box-shadow:0 1px 0 rgba(200,164,85,.1);z-index:5;pointer-events:none}
+.clk .dg::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.9);box-shadow:0 1px 0 rgba(200,164,85,.08);z-index:5;pointer-events:none}
 .clk .dg::before{content:"";position:absolute;left:50%;top:50%;width:.1em;height:.1em;margin:-.05em 0 0 -.05em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e7c98a,#5c4420 70%);box-shadow:0 0 0 1px rgba(0,0,0,.6);z-index:6;pointer-events:none}
 .clk .digit-static{position:relative;z-index:1;display:block;width:100%;text-align:center;text-shadow:0 0 14px rgba(200,164,85,.45)}
 .clk .flip-leaf{position:absolute;inset:0;z-index:3;transform-origin:50% 50%;transform-style:preserve-3d;pointer-events:none;animation:leafFlip .28s cubic-bezier(.5,.02,.2,1) both;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
-.clk .flip-leaf::before,.clk .flip-leaf::after{content:attr(data-digit);position:absolute;left:0;right:0;height:50%;overflow:hidden;display:flex;justify-content:center;background:linear-gradient(180deg,#311713,#190a08);backface-visibility:hidden;color:var(--brass);text-shadow:0 0 14px rgba(200,164,85,.35)}
+.clk .flip-leaf::before{content:attr(data-old)}
+.clk .flip-leaf::after{content:attr(data-new)}
+.clk .flip-leaf::before,.clk .flip-leaf::after{position:absolute;left:0;right:0;height:50%;overflow:hidden;display:flex;justify-content:center;background:linear-gradient(180deg,#311713,#190a08);backface-visibility:hidden;color:var(--brass);text-shadow:0 0 14px rgba(200,164,85,.35)}
 .clk .flip-leaf::before{top:0;align-items:flex-start;padding-top:0;clip-path:inset(0 0 0 0);border-radius:.16em .16em 0 0;box-shadow:inset 0 .4em .5em -.35em rgba(255,255,255,.07)}
 .clk .flip-leaf::after{bottom:0;align-items:flex-end;padding-bottom:0;transform:rotateX(180deg);transform-origin:50% 0;border-radius:0 0 .16em .16em;filter:brightness(.78)}
 @keyframes leafFlip{0%{transform:rotateX(0deg)}100%{transform:rotateX(-180deg)}}
@@ -1131,7 +1133,7 @@ let cdIv;function cdSetup(){clearInterval(cdIv);const c=$('#cdc'),mn=$('#mnT'),m
    if(previous===ch)return;
    face.textContent=ch;
    if(previous!=='-'){
-    const leaf=document.createElement('span');leaf.className='flip-leaf';leaf.dataset.digit=previous;
+    const leaf=document.createElement('span');leaf.className='flip-leaf';leaf.dataset.old=previous;leaf.dataset.new=ch;
     cell.appendChild(leaf);leaf.addEventListener('animationend',()=>leaf.remove(),{once:true});
    }
   });
