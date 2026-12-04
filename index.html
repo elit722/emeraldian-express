@@ -259,7 +259,6 @@ nav{gap:.35rem}
 .clk .n{position:relative;display:flex;justify-content:center;gap:.2em;font:600 clamp(1.85rem,5.6vw,2.9rem)/1.2 "Cormorant Garamond",Georgia,serif;font-variant-numeric:lining-nums tabular-nums;color:var(--brass)}
 .clk .dg{position:relative;width:.92em;height:1.22em;perspective:10em;isolation:isolate;border-radius:.16em;background:linear-gradient(180deg,#2b1210,#170a08);box-shadow:0 0 0 1px rgba(200,164,85,.1),0 1px 0 rgba(255,255,255,.04) inset}
 .clk .dg::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;margin-top:-.5px;background:rgba(0,0,0,.9);box-shadow:0 1px 0 rgba(200,164,85,.08);z-index:5;pointer-events:none}
-.clk .dg::before{content:"";position:absolute;left:50%;top:50%;width:.1em;height:.1em;margin:-.05em 0 0 -.05em;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e7c98a,#5c4420 70%);box-shadow:0 0 0 1px rgba(0,0,0,.6);z-index:6;pointer-events:none}
 .clk .digit-static{position:relative;z-index:1;display:block;width:100%;text-align:center;text-shadow:0 0 14px rgba(200,164,85,.45)}
 .clk .flip-leaf{position:absolute;inset:0;z-index:3;transform-origin:50% 50%;transform-style:preserve-3d;pointer-events:none;animation:leafFlip .28s cubic-bezier(.5,.02,.2,1) both;filter:drop-shadow(0 8px 10px rgba(0,0,0,.55))}
 .clk .flip-leaf::before{content:attr(data-old)}
@@ -1131,10 +1130,12 @@ let cdIv;function cdSetup(){clearInterval(cdIv);const c=$('#cdc'),mn=$('#mnT'),m
    const face=cell.querySelector('.digit-static'),ch=value[i]??'-';
    const previous=face.textContent;
    if(previous===ch)return;
-   face.textContent=ch;
    if(previous!=='-'){
     const leaf=document.createElement('span');leaf.className='flip-leaf';leaf.dataset.old=previous;leaf.dataset.new=ch;
-    cell.appendChild(leaf);leaf.addEventListener('animationend',()=>leaf.remove(),{once:true});
+    cell.appendChild(leaf);
+    leaf.addEventListener('animationend',()=>{face.textContent=ch;leaf.remove();},{once:true});
+   }else{
+    face.textContent=ch;
    }
   });
  }
